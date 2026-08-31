@@ -1,0 +1,53 @@
+entry_id,line_number,date,time,preparer,account,account_type,debit_amount,credit_amount,description,source
+JE1001,1,2025-03-03,09:14,J.Alvarez,Accounts Payable,Liability,,4812.37,Vendor invoice - Hartline Supply,AP
+JE1001,2,2025-03-03,09:14,J.Alvarez,Office Supplies Expense,Expense,4812.37,,Vendor invoice - Hartline Supply,AP
+JE1002,1,2025-03-03,09:16,J.Alvarez,Accounts Payable,Liability,,1290.55,Vendor invoice - Metro Freight,AP
+JE1002,2,2025-03-03,09:16,J.Alvarez,Freight Expense,Expense,1290.55,,Vendor invoice - Metro Freight,AP
+JE1003,1,2025-03-05,08:02,Payroll System,Payroll Expense,Expense,58210.44,,Biweekly payroll run,Payroll
+JE1003,2,2025-03-05,08:02,Payroll System,Cash - Operating,Asset,,58210.44,Biweekly payroll run,Payroll
+JE1004,1,2025-03-06,11:22,K.Nguyen,Cash - Operating,Asset,17650.00,,Customer payment - Delco Corp,Billing
+JE1004,2,2025-03-06,11:22,K.Nguyen,Accounts Receivable,Asset,,17650.00,Customer payment - Delco Corp,Billing
+JE1005,1,2025-03-07,10:05,J.Alvarez,Accounts Payable,Liability,,3390.18,Vendor invoice - Coastal Parts,AP
+JE1005,2,2025-03-07,10:05,J.Alvarez,Repairs and Maintenance Expense,Expense,3390.18,,Vendor invoice - Coastal Parts,AP
+JE1006,1,2025-03-10,14:41,M.Chen,Prepaid Insurance,Asset,,2100.00,Monthly insurance amortization,Manual
+JE1006,2,2025-03-10,14:41,M.Chen,Insurance Expense,Expense,2100.00,,Monthly insurance amortization,Manual
+JE1007,1,2025-03-11,09:30,K.Nguyen,Cash - Operating,Asset,9875.60,,Customer payment - Ridgeline Inc,Billing
+JE1007,2,2025-03-11,09:30,K.Nguyen,Accounts Receivable,Asset,,9875.60,Customer payment - Ridgeline Inc,Billing
+JE1008,1,2025-03-15,22:47,M.Chen,Revenue,Revenue,,50000.00,Revenue adjustment per management request,Manual
+JE1008,2,2025-03-15,22:47,M.Chen,Accrued Liabilities,Liability,50000.00,,Revenue adjustment per management request,Manual
+JE1009,1,2025-03-17,08:55,J.Alvarez,Accounts Payable,Liability,,2244.90,Vendor invoice - Hartline Supply,AP
+JE1009,2,2025-03-17,08:55,J.Alvarez,Office Supplies Expense,Expense,2244.90,,Vendor invoice - Hartline Supply,AP
+JE1010,1,2025-03-19,09:40,Payroll System,Payroll Expense,Expense,140.00,,Payroll correction - hourly adj,Payroll
+JE1010,2,2025-03-19,09:40,Payroll System,Cash - Operating,Asset,,140.00,Payroll correction - hourly adj,Payroll
+JE1011,1,2025-03-22,15:12,K.Nguyen,Cash - Operating,Asset,6320.75,,Customer payment - Delco Corp,Billing
+JE1011,2,2025-03-22,15:12,K.Nguyen,Accounts Receivable,Asset,,6320.75,Customer payment - Delco Corp,Billing
+JE1012,1,2025-03-23,19:05,S.Patel,Travel Expense,Expense,5000.00,,Q1 travel accrual,Manual
+JE1012,2,2025-03-23,19:05,S.Patel,Accrued Liabilities,Liability,,5000.00,Q1 travel accrual,Manual
+JE1013,1,2025-03-25,10:18,J.Alvarez,Accounts Payable,Liability,,1875.42,Vendor invoice - Metro Freight,AP
+JE1013,2,2025-03-25,10:18,J.Alvarez,Freight Expense,Expense,1875.42,,Vendor invoice - Metro Freight,AP
+JE1014,1,2025-03-29,13:00,S.Patel,Travel Expense,Expense,5000.00,,Q1 travel accrual,Manual
+JE1014,2,2025-03-29,13:00,S.Patel,Accrued Liabilities,Liability,,5000.00,Q1 travel accrual,Manual
+JE1015,1,2025-03-30,23:58,M.Chen,Revenue,Revenue,,75000.00,Period-end revenue true-up,Manual
+JE1015,2,2025-03-30,23:58,M.Chen,Accounts Receivable,Asset,75000.00,,Period-end revenue true-up,Manual
+JE1016,1,2025-03-31,10:02,M.Chen,Prepaid Insurance,Asset,,2100.00,Monthly insurance amortization,Manual
+JE1016,2,2025-03-31,10:02,M.Chen,Insurance Expense,Expense,2100.00,,Monthly insurance amortization,Manual
+JE1017,1,2025-03-01,08:47,K.Nguyen,Cash - Operating,Asset,12400.30,,Customer payment - Ridgeline Inc,Billing
+JE1017,2,2025-03-01,08:47,K.Nguyen,Accounts Receivable,Asset,,12400.30,Customer payment - Ridgeline Inc,Billing
+JE1018,1,2025-03-08,09:20,J.Alvarez,Accounts Payable,Liability,,3105.60,Vendor invoice - Coastal Parts,AP
+JE1018,2,2025-03-08,09:20,J.Alvarez,Repairs and Maintenance Expense,Expense,3105.60,,Vendor invoice - Coastal Parts,AP
+JE1019,1,2025-03-16,20:33,J.Alvarez,Legal Expense,Expense,10000.00,,Litigation reserve adjustment,Manual
+JE1019,2,2025-03-16,20:33,J.Alvarez,Accrued Liabilities,Liability,,10000.00,Litigation reserve adjustment,Manual
+JE1020,1,2025-03-19,08:50,Payroll System,Payroll Expense,Expense,57980.10,,Biweekly payroll run,Payroll
+JE1020,2,2025-03-19,08:50,Payroll System,Cash - Operating,Asset,,57980.10,Biweekly payroll run,Payroll
+JE1021,1,2025-03-24,00:12,S.Patel,Inventory,Asset,,100000.00,Inventory adjustment per physical count,Manual
+JE1021,2,2025-03-24,00:12,S.Patel,Cost of Goods Sold,Expense,100000.00,,Inventory adjustment per physical count,Manual
+JE1022,1,2025-03-12,11:05,K.Nguyen,Cash - Operating,Asset,8115.20,,Customer payment - Delco Corp,Billing
+JE1022,2,2025-03-12,11:05,K.Nguyen,Accounts Receivable,Asset,,8115.20,Customer payment - Delco Corp,Billing
+JE1023,1,2025-03-13,09:12,J.Alvarez,Accounts Payable,Liability,,2588.75,Vendor invoice - Hartline Supply,AP
+JE1023,2,2025-03-13,09:12,J.Alvarez,Office Supplies Expense,Expense,2588.75,,Vendor invoice - Hartline Supply,AP
+JE1024,1,2025-03-20,16:40,M.Chen,Prepaid Insurance,Asset,,2100.00,Monthly insurance amortization,Manual
+JE1024,2,2025-03-20,16:40,M.Chen,Insurance Expense,Expense,2100.00,,Monthly insurance amortization,Manual
+JE1025,1,2025-03-02,10:30,J.Alvarez,Accounts Payable,Liability,,1940.85,Vendor invoice - Metro Freight,AP
+JE1025,2,2025-03-02,10:30,J.Alvarez,Freight Expense,Expense,1940.85,,Vendor invoice - Metro Freight,AP
+JE1026,1,2025-03-31,17:15,K.Nguyen,Revenue,Revenue,,25000.00,Manual revenue entry - year-end close,Manual
+JE1026,2,2025-03-31,17:15,K.Nguyen,Accounts Receivable,Asset,25000.00,,Manual revenue entry - year-end close,Manual

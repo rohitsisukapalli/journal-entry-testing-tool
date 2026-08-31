@@ -1,0 +1,23 @@
+entry_id,line_number,date,time,preparer,account,account_type,debit_amount,credit_amount,description,source,flag_manual,flag_weekend,amount,flag_round_dollar,flag_unusual_combo,flag_duplicate,month_end,days_to_month_end,flag_period_end,time_parsed,flag_after_hours,flag_unbalanced,risk_score,risk_tier
+TC01,1,2025-04-08,10:00,L.Martinez,Accounts Payable,Liability,,3456.78,Vendor invoice - routine,AP,False,False,3456.78,False,False,False,2025-04-30,22,False,10:00:00,False,False,0,Low
+TC01,2,2025-04-08,10:00,L.Martinez,Office Supplies Expense,Expense,3456.78,,Vendor invoice - routine,AP,False,False,3456.78,False,False,False,2025-04-30,22,False,10:00:00,False,False,0,Low
+TC02,1,2025-04-05,21:15,R.Osei,Revenue,Revenue,,60000.0,Revenue adjustment - management request,Manual,True,True,60000.0,True,True,False,2025-04-30,25,False,21:15:00,True,False,85,High
+TC02,2,2025-04-05,21:15,R.Osei,Accrued Liabilities,Liability,60000.0,,Revenue adjustment - management request,Manual,True,True,60000.0,True,True,False,2025-04-30,25,False,21:15:00,True,False,85,High
+TC03,1,2025-04-10,10:30,L.Martinez,Accounts Payable,Liability,,,Data entry error test,AP,False,False,0.0,False,False,False,2025-04-30,20,False,10:30:00,False,True,0,Data Error
+TC03,2,2025-04-10,10:30,L.Martinez,Office Supplies Expense,Expense,1500.0,,Data entry error test,AP,False,False,1500.0,True,False,False,2025-04-30,20,False,10:30:00,False,True,15,Data Error
+TC04,1,2025-04-11,,,Cash - Operating,Asset,4200.0,,Customer payment - preparer unknown,Billing,False,False,4200.0,True,False,False,2025-04-30,19,False,,False,False,15,Low
+TC04,2,2025-04-11,,,Accounts Receivable,Asset,,4200.0,Customer payment - preparer unknown,Billing,False,False,4200.0,True,False,False,2025-04-30,19,False,,False,False,15,Low
+TC05A,1,2025-04-14,11:00,D.Kim,Legal Expense,Expense,7500.0,,Litigation accrual,Manual,True,False,7500.0,True,False,True,2025-04-30,16,False,11:00:00,False,False,55,High
+TC05A,2,2025-04-14,11:00,D.Kim,Accrued Liabilities,Liability,,7500.0,Litigation accrual,Manual,True,False,7500.0,True,False,True,2025-04-30,16,False,11:00:00,False,False,55,High
+TC05B,1,2025-04-17,11:05,D.Kim,Legal Expense,Expense,7500.0,,Litigation accrual,Manual,True,False,7500.0,True,False,True,2025-04-30,13,False,11:05:00,False,False,55,High
+TC05B,2,2025-04-17,11:05,D.Kim,Accrued Liabilities,Liability,,7500.0,Litigation accrual,Manual,True,False,7500.0,True,False,True,2025-04-30,13,False,11:05:00,False,False,55,High
+TC06,1,2025-04-21,13:00,L.Martinez,Accounts Payable,Liability,,1000.0,Boundary test - exactly $1000,AP,False,False,1000.0,True,False,False,2025-04-30,9,False,13:00:00,False,False,15,Low
+TC06,2,2025-04-21,13:00,L.Martinez,Office Supplies Expense,Expense,1000.0,,Boundary test - exactly $1000,AP,False,False,1000.0,True,False,False,2025-04-30,9,False,13:00:00,False,False,15,Low
+TC07,1,2025-04-22,13:15,L.Martinez,Accounts Payable,Liability,,999.0,Boundary test - just under $1000,AP,False,False,999.0,False,False,False,2025-04-30,8,False,13:15:00,False,False,0,Low
+TC07,2,2025-04-22,13:15,L.Martinez,Office Supplies Expense,Expense,999.0,,Boundary test - just under $1000,AP,False,False,999.0,False,False,False,2025-04-30,8,False,13:15:00,False,False,0,Low
+TC08,1,2025-04-23,19:00,D.Kim,Cash - Operating,Asset,5400.55,,Boundary test - exactly 7:00 PM,Billing,False,False,5400.55,False,False,False,2025-04-30,7,False,19:00:00,False,False,0,Low
+TC08,2,2025-04-23,19:00,D.Kim,Accounts Receivable,Asset,,5400.55,Boundary test - exactly 7:00 PM,Billing,False,False,5400.55,False,False,False,2025-04-30,7,False,19:00:00,False,False,0,Low
+TC09,1,2025-04-28,10:00,L.Martinez,Accounts Payable,Liability,,2200.1,Boundary test - 2 days before month-end,AP,False,False,2200.1,False,False,False,2025-04-30,2,False,10:00:00,False,False,0,Low
+TC09,2,2025-04-28,10:00,L.Martinez,Office Supplies Expense,Expense,2200.1,,Boundary test - 2 days before month-end,AP,False,False,2200.1,False,False,False,2025-04-30,2,False,10:00:00,False,False,0,Low
+TC10,1,2025-04-29,10:00,L.Martinez,Accounts Payable,Liability,,2350.65,Boundary test - 1 day before month-end,AP,False,False,2350.65,False,False,False,2025-04-30,1,True,10:00:00,False,False,20,Medium
+TC10,2,2025-04-29,10:00,L.Martinez,Office Supplies Expense,Expense,2350.65,,Boundary test - 1 day before month-end,AP,False,False,2350.65,False,False,False,2025-04-30,1,True,10:00:00,False,False,20,Medium
