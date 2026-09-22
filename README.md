@@ -1,0 +1,107 @@
+# Journal Entry Testing (JET) Tool — Project Writeup
+
+## What This Project Does
+
+This tool automates a real audit procedure called journal entry testing. Auditors are required to review journal entries for signs of fraud risk, not just a sample of them, but the entire population. Doing this by hand in Excel is slow and easy to do inconsistently. This tool runs every entry in a dataset through eight risk tests automatically, scores each one, and lets a reviewer focus on the entries that actually deserve attention instead of scanning everything manually.
+
+## The Audit Standard Behind It
+
+The specific requirement this tool is based on comes from two overlapping audit standards:
+
+- **AU-C 240** (issued by the AICPA, used in most private company audits)
+- **PCAOB AS 2401** (used in public company audits)
+
+Both require auditors to test journal entries specifically for fraud risk, separate from normal transaction testing. The reason this matters: someone with access to the general ledger can override normal controls by posting a journal entry directly, which is exactly how a lot of real financial statement fraud cases have happened historically. Testing the full population of entries, not just a sample, is meant to catch that.
+
+## The Core Accounting Logic
+
+The tool looks for eight different warning signs in each entry. None of these alone proves anything is wrong. The idea is that legitimate business activity might trigger one of these by coincidence, but multiple warning signs stacking on the same entry is what actually deserves a closer look.
+
+**1. Manual Entry**
+Was this entry typed in directly by a person, instead of coming automatically from a system like accounts payable or payroll? Manual entries bypass normal system controls, so they get extra scrutiny.
+
+**2. Weekend Posting**
+Was the entry posted on a Saturday or Sunday? Normal business activity usually happens during the work week.
+
+**3. After-Hours Posting**
+Was the entry posted very early in the morning or late at night? Similar reasoning to weekend posting.
+
+**4. Round-Dollar Amount**
+Is the amount suspiciously round, like exactly $50,000.00 with no cents? Real transactions calculated from actual invoices or timesheets rarely land on perfectly round numbers. Round numbers are more often estimates or manually entered figures.
+
+**5. Posted Near Period-End**
+Was this entry posted right at month-end or the day before? This is a common pattern in earnings management, where someone adjusts the books right before the books close.
+
+**6. Unusual Account Combination**
+Does this entry hit two accounts that don't normally get paired together? For example, revenue should normally be recorded against cash or a receivable, not directly against a liability account. A strange pairing can mean someone doesn't understand the accounting, or is deliberately disguising something.
+
+**7. Duplicate Entry**
+Is this the same entry, same preparer, same accounts, same amount, posted twice within a short window? This usually means either a processing error or something posted intentionally more than once.
+
+**8. Statistical Outlier**
+Is this amount unusually large compared to what that specific account normally sees? This test doesn't use one flat dollar threshold for everything. Instead, it compares each entry to the typical range for that particular account. A $58,000 payroll entry is completely normal, but a $58,000 entry in an account that normally sees $2,000 entries would stand out.
+
+**A ninth, more fundamental check: Entries Must Balance**
+Beyond the eight risk tests, the tool also checks whether an entry's debits actually equal its credits. This isn't a risk judgment call like the other eight tests, it's a basic data integrity requirement of how accounting works at all. If an entry doesn't balance, that's flagged separately as a "Data Error," since it needs to be fixed before anything else about that entry can be meaningfully evaluated.
+
+## How Risk Is Scored
+
+Each of the eight tests is worth a different number of points, based on how serious a signal it is on its own:
+
+- Manual entry, weekend posting, after-hours posting, round-dollar amount: lower point values, since these happen fairly often in completely legitimate work
+- Period-end posting and statistical outlier: moderate point values, since these are more specific signals
+- Unusual account combination and duplicate entry: the highest point values, since these are closer to concrete facts rather than soft judgment calls
+
+The points add up into a total score, and that score sorts each entry into Low, Medium, or High risk. These specific point values and cutoffs are project-specific judgment calls, not official audit standards. A real audit firm would calibrate these differently based on their own methodology.
+
+## The AI Layer
+
+After the risk score is calculated, a reviewer can click a button to get a plain-English explanation of why a specific entry was flagged, generated by an AI model (Claude). This was deliberately built as the last piece of the project, after all the accounting logic was working and tested.
+
+The AI is only allowed to explain findings that were already calculated. It never does any of the actual risk scoring, and it's explicitly instructed not to invent facts or claim that fraud has occurred, only that something warrants review. Every AI-generated explanation is visually and clearly labeled as AI-generated in the interface, separate from the calculated facts above it, so a reviewer always knows which parts are hard numbers and which parts are interpretation.
+
+## Key Obstacles and How They Were Solved
+
+**A note on how this project was built:** I designed every accounting rule, every scoring decision, and every test in this project myself. The actual code was written with AI assistance, but I directed every decision about what the tool should do and why, and I personally tested and validated whether it was working correctly.
+
+**Obstacle 1: A recurring legitimate entry scored as high risk by coincidence**
+
+While testing, I found that a completely normal, recurring entry (monthly insurance amortization) was scoring as "High" risk. It happened to be manual, land on a round dollar amount, and occasionally fall near month-end, all at once, purely by coincidence of what kind of entry it is. None of that meant it was actually risky.
+
+The fix: I had the tool identify entries that follow a genuine recurring pattern, meaning the same preparer and the same accounts show up consistently across many different months. When an entry matches that pattern, its score gets reduced, since repeated, predictable activity is much less likely to be a real problem than something that happens once. I set the bar at entries recurring across at least six different months, since a coincidence wouldn't naturally repeat that consistently.
+
+**Obstacle 2: A performance problem when scaling up from a small test file to a large one**
+
+My duplicate-entry test originally worked by comparing every single entry against every other entry in the file, one pair at a time. On a small test file of about 50 entries, that was instant. Once I built a realistic dataset of over 5,000 entries, the same approach became extremely slow, since the number of comparisons needed grows much faster than the number of entries does.
+
+The fix: instead of comparing everything against everything, the tool now first groups entries that already share the same preparer, accounts, and amount, which is very fast to do. It only compares dates within those small matching groups, instead of the entire dataset. This produced the exact same correct results, just far faster.
+
+**Obstacle 3: Bad or missing data silently produced misleading results instead of an error**
+
+When I deliberately tested the tool with corrupted data (a text value typed into a field that should have been a number), the tool didn't crash, but it also didn't flag the problem. It silently treated the bad value as zero, which could have hidden a real data quality issue from a reviewer without any warning.
+
+The fix: I decided this needed its own dedicated check rather than just a quiet workaround. That's what led to the "Entries Must Balance" check described above. Now, if bad data causes an entry to not balance, it gets clearly labeled as a data error that needs to be fixed, instead of silently being treated as a normal, low-risk transaction.
+
+**Obstacle 4: The tool crashed when a filter returned no results**
+
+If a reviewer filtered to a risk category with zero matching entries, the tool crashed with a technical error instead of just saying there was nothing to show. This is a common category of software bug, not accounting for the case where a filter legitimately returns nothing.
+
+The fix: I had the tool check for this specific situation and show a plain, friendly message instead of crashing.
+
+## How the Tool Was Tested
+
+Before trusting any part of this tool, I built a set of test cases where I predicted the correct answer myself, before running anything. This included:
+
+- Normal, boring transactions that should trigger nothing
+- A transaction deliberately designed to trigger almost every test at once
+- Transactions sitting exactly on a boundary, like an amount of exactly $1,000, or a time of exactly 7:00 PM, to confirm the tool's thresholds behaved exactly as intended
+- Intentionally broken or incomplete data, to see how the tool handled it
+- A fresh pair of duplicate entries, separate from any used while building the tool
+
+I then compared the tool's actual output against my predictions, rather than assuming it was correct just because it ran without errors. Several real issues (described above) were found this way.
+
+## Known Limitations
+
+- The point values and risk thresholds are my own judgment calls, calibrated against a simulated dataset, not derived from any specific audit firm's actual methodology.
+- The dataset used is entirely fictional and simulated, generated to have realistic patterns, not real company or client data.
+- Statistical outlier detection requires enough transaction history per account to be meaningful, which is why the tool was tested against a full year of simulated data rather than a single month.
