@@ -200,7 +200,7 @@ Write a brief, plain-English explanation (2-3 sentences) of why this combination
 
                 with st.spinner("Generating explanation..."):
                     message = client.messages.create(
-                        model="claude-sonnet-4-5",
+                        model="claude-sonnet-5-5",
                         max_tokens=300,
                         messages=[{"role": "user", "content": prompt}]
                     )
